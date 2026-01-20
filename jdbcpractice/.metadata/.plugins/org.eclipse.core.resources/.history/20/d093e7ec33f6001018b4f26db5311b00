@@ -1,0 +1,11 @@
+package StudentManagement;
+
+public class DBConnection {
+	private static final String url ="jdbc:mysql://localhost:3306/jdbc_project";
+	private static final String username="root";
+	private static final String password="@nujkumar26";
+	
+	
+	
+
+}

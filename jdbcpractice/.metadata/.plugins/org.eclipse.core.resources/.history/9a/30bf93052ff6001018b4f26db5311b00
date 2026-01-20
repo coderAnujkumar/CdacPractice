@@ -1,0 +1,6 @@
+package StudentManagement;
+
+public class DBConnection {
+	private static final String url =
+
+}

@@ -1,0 +1,11 @@
+package StudentManagement;
+
+import java.sql.Connection;
+
+public class StudentDAO {
+	public void AddStudent(student s){
+		Connection conn=DBConnection.getonnection();
+        String sql = "INSERT INTO students(name,email,course,marks) VALUES(?,?,?,?)";
+        
+	}
+}

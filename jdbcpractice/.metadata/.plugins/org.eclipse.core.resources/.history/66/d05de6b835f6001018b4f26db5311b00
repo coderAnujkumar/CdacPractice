@@ -1,0 +1,23 @@
+package StudentManagement;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+
+public class StudentDAO {
+	public void AddStudent(student s){
+		Connection conn=DBConnection.getonnection();
+        String sql = "INSERT INTO students(name,email,course,marks) VALUES(?,?,?,?)";
+        try {
+			PreparedStatement ps=conn.prepareStatement(sql);
+			ps.setString(1, s.getName());
+            ps.setString(2, s.getEmail());
+            ps.setString(3, s.getMarks());
+           
+
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
+}
