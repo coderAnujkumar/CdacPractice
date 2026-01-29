@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Score Analytics</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-4">
+
+    <h2 class="text-center mb-4">Candidate Score Distribution</h2>
+
+    <a th:href="@{'/admin/jobs'}" class="btn btn-secondary mb-3">Back to Jobs</a>
+
+    <div class="row">
+
+        <!-- Bar Chart -->
+        <div class="col-md-6">
+            <canvas id="barChart"></canvas>
+        </div>
+
+        <!-- Pie Chart -->
+        <div class="col-md-6">
+            <canvas id="pieChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Thymeleaf variables
+    const r0_20   = [[${range0_20}]];
+    const r20_40  = [[${range20_40}]];
+    const r40_60  = [[${range40_60}]];
+    const r60_80  = [[${range60_80}]];
+    const r80_100 = [[${range80_100}]];
+
+    const labels = ["0–20", "20–40", "40–60", "60–80", "80–100"];
+    const data = [r0_20, r20_40, r40_60, r60_80, r80_100];
+
+    // BAR CHART
+    new Chart(document.getElementById("barChart"), {
+        type: "bar",
+        data: {
+            labels: labels,
+            datasets: [{
+                label: "Candidates Count",
+                data: data,
+                backgroundColor: ["#ff9999", "#ffcc99", "#ffff99", "#ccff99", "#99ff99"]
+            }]
+        }
+    });
+
+    // PIE CHART
+    new Chart(document.getElementById("pieChart"), {
+        type: "pie",
+        data: {
+            labels: labels,
+            datasets: [{
+                data: data,
+                backgroundColor: ["#ff9999", "#ffcc99", "#ffff99", "#ccff99", "#99ff99"]
+            }]
+        }
+    });
+
+</script>
+
+</body>
+</html>
